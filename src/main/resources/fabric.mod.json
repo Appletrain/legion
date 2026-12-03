@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "legion",
+  "version": "1.0.0",
+  "name": "Legion",
+  "description": "脑叶公司魔法少女角色独立包",
+  "authors": [
+    "Catmoon Train Team"
+  ],
+  "license": "GPL-3.0",
+  "environment": "*",
+  "mixins": [
+    "legion.mixins.json"
+  ],
+  "entrypoints": {
+    "main": [
+      "org.agmas.legion.Legion"
+    ],
+    "cardinal-components": [
+      "org.agmas.legion.cca.LegionComponents"
+    ],
+    "client": [
+      "org.agmas.legion.LegionClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "starrailexpress": ">=4.3.0",
+    "cardinal-components-base": ">=6.0.0",
+    "cardinal-components-entity": ">=6.0.0"
+  },
+  "custom": {
+    "cardinal-components": [
+      "legion:fake_girl",
+      "legion:fake_girl_mana"
+    ]
+  }
+}

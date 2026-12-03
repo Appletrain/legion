@@ -1,0 +1,17 @@
+{
+  "item.mana_blast": {
+    "sounds": [
+      {
+        "name": "legion:item/mana_blast"
+      }
+    ]
+  },
+  "music.psycho": {
+    "sounds": [
+      {
+        "name": "legion:music/psycho",
+        "stream": true
+      }
+    ]
+  }
+}
