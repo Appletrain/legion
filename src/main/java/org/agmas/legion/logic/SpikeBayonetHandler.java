@@ -12,6 +12,7 @@ import io.wifi.starrailexpress.game.GameUtils;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.Entity;
@@ -38,12 +39,10 @@ public class SpikeBayonetHandler {
 	private static final double MAX_REACH = 3.0;
 	/** 结算用的死因资源位置，播报文案挂在 death_reason.legion.spike_bayonet 上 */
 	private static final net.minecraft.resources.ResourceLocation DEATH_REASON = Legion.id("knife_stab");
-	/** 冲刺距离 2 格（主人定） */
-	private static final double DASH_DISTANCE = 3.0;
+	/** 朝冲刺方向给的一次初速。按原版地面摩擦 0.546 反推：总位移 = v0/(1-0.546)，1.36 约合 3.0 格 */
+	private static final double DASH_SPEED = 1.36;
 	/** 冲刺间隔，防连发 */
 	private static final int DASH_COOLDOWN_TICKS = 20;
-	/** 落地留出的余量，避免把身体塞进方块 */
-	private static final double DASH_MARGIN = 0.35;
 	/** uuid -> 上一次冲刺的 gameTime */
 	private static final java.util.Map<java.util.UUID, Long> LAST_DASH = new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -66,9 +65,12 @@ public class SpikeBayonetHandler {
 	/**
 	 * 右键冲刺：纯位移，不打人不带无敌
 	 *
-	 * 用方块射线裁路径，落点取命中距离减余量，撞墙不会穿过去。
-	 * 位移一次到位而不是给初速：服务端 setDeltaMovement 会被客户端上行的移动包覆盖，
-	 * 初速撑不过一 tick
+	 * 给一次初速、交给原版碰撞与摩擦自己结算。不再用方块射线裁路径：射线是零宽的线，
+	 * 斜贴墙角会从两块方块的接缝穿过去，身体宽度完全不参与判定。
+	 *
+	 * 必须补发 ClientboundSetEntityMotionPacket：服务端 setDeltaMovement 只改服务端那份，
+	 * 客户端上行的位置包下一 tick 就把它盖回去，人只动一下。这包是把速度写进客户端那份，
+	 * 之后由客户端自己积算位移。
 	 */
 	private static void handleDash(ServerPlayer player, double dirX, double dirZ) {
 		if (player == null || player.isSpectator() || !player.isAlive()) return;
@@ -83,26 +85,20 @@ public class SpikeBayonetHandler {
 		Long last = LAST_DASH.get(player.getUUID());
 		if (last != null && now - last < DASH_COOLDOWN_TICKS) return;
 
-		double dx = dirX / len * DASH_DISTANCE;
-		double dz = dirZ / len * DASH_DISTANCE;
-		Vec3 from = player.position();
-		Vec3 to = from.add(dx, 0.0, dz);
-		HitResult blockHit = player.serverLevel().clip(new ClipContext(
-				from.add(0.0, 0.1, 0.0), to.add(0.0, 0.1, 0.0),
-				ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-		if (blockHit.getType() != HitResult.Type.MISS) {
-			Vec3 d = blockHit.getLocation().subtract(from);
-			double hl = Math.sqrt(d.x * d.x + d.z * d.z);
-			double allow = Math.max(0.0, hl - DASH_MARGIN);
-			if (hl > 1.0E-4) {
-				to = from.add(d.x / hl * allow, 0.0, d.z / hl * allow);
-			}
-		}
-
+		// 改为给一次初速、让原版碰撞自己挡。不再做射线裁剪：射线是零宽的线，
+		// 斜贴墙角会从两块方块的接缝穿过去，身体宽度完全没参与判定。
+		// 代价是把「精确三格」换成「朝该方向的一下推力」，实测再校 DASH_SPEED 这一个数。
+		double ux = dirX / len;
+		double uz = dirZ / len;
+		Vec3 delta = sp.getDeltaMovement();
+		Vec3 push = new Vec3(ux * DASH_SPEED, delta.y, uz * DASH_SPEED);
 		LAST_DASH.put(player.getUUID(), now);
-		player.teleportTo(to.x, from.y, to.z);
-		player.resetFallDistance();
-		player.hurtMarked = true;
+		sp.setDeltaMovement(push);
+		sp.setSprinting(true);
+		// 服务端 setDeltaMovement 会被客户端上行的位置包在一 tick 内盖回去，
+		// 必须补发这包把初速同步到客户端，否则人只动一下
+		sp.connection.send(new ClientboundSetEntityMotionPacket(sp.getId(), push));
+		sp.hurtMarked = true;
 	}
 
 	private static void handleStab(ServerPlayer player, int targetId) {

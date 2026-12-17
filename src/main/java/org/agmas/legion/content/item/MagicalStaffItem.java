@@ -47,7 +47,7 @@ public class MagicalStaffItem extends SkinableItem implements TrainWeapon, HeldL
 		if (player.getCooldowns().isOnCooldown(this)) {
 			return InteractionResultHolder.pass(stack);
 		}
-		// 左键开火冷却期间，右键同样不许起手（单向受限）
+		// 物品表上压着左键开火冷却与开局安全时间，这两种都拦起手；右键自身冷却走 MANA_COOLDOWN 效果
 		if (player.hasEffect(ModEffects.MANA_COOLDOWN)) {
 			return InteractionResultHolder.pass(stack);
 		}

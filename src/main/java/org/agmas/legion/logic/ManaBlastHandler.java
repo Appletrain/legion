@@ -27,7 +27,7 @@ public class ManaBlastHandler {
 
 	public static final double RANGE = 20.0;
 	private static final double SERVER_RANGE = RANGE + 2.0;
-	/** 开火冷却（tick）。门禁走 MANA_COOLDOWN 效果，遮罩另写一份原版物品冷却 */
+	/** 开火冷却（tick）。门禁走 MANA_COOLDOWN 效果，物品表另写一份供原版遮罩用 */
 	private static final int FIRE_COOLDOWN_TICKS = 200;   // 10 秒
 	private static final ResourceLocation GIRL_ID =
 			ResourceLocation.fromNamespaceAndPath("legion", "fake_girl");
@@ -48,9 +48,10 @@ public class ManaBlastHandler {
 
 		FakeGirlManaComponent mana = LegionComponents.getMana(player);
 		if (mana == null) return;
+		// 右键挥杖写进物品表不拦开火，只认开火冷却效果
 		if (player.hasEffect(ModEffects.MANA_COOLDOWN)) return;
-		// 安全时间与开火冷却都记在物品冷却表上，这里必须读同一张表
-		if (player.getCooldowns().isOnCooldown(ModItems.MAGICAL_STAFF)) return;
+		// 开局安全时间压在同一张表上，左键不读表，这里单独认一次
+		if (player.hasEffect(org.agmas.noellesroles.init.ModEffects.SAFE_TIME)) return;
 		if (!mana.hasMana(FakeGirlManaComponent.BLAST_COST)) return;
 		mana.spendMana(FakeGirlManaComponent.BLAST_COST);
 		player.getCooldowns().addCooldown(ModItems.MAGICAL_STAFF, FIRE_COOLDOWN_TICKS);

@@ -165,6 +165,7 @@ public class FakeGirlHandler {
 			} else {
 				target.hurt(player.damageSources().playerAttack(player), 20.0f);
 			}
+			// 冷却写物品表，原版遮罩自己读表绘制
 			player.getCooldowns().addCooldown(ModItems.MAGICAL_STAFF, STAFF_COOLDOWN_TICKS);
 		} else {
 			end = eye.add(look.scale(MagicalStaffItem.RANGE));
@@ -278,6 +279,7 @@ public class FakeGirlHandler {
 		if (from == null || to == null) return;
 		int remain = readManaCooldown(from);
 		if (remain <= 0) return;
-		to.addEffect(new MobEffectInstance(ModEffects.MANA_COOLDOWN, remain, 0, false, false, false));
+		MobEffectInstance oe = from.getEffect(ModEffects.MANA_COOLDOWN);
+		to.addEffect(new MobEffectInstance(ModEffects.MANA_COOLDOWN, remain, oe == null ? 0 : oe.getAmplifier(), false, false, false));
 	}
 }

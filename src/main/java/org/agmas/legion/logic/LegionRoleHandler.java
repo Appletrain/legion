@@ -57,7 +57,11 @@ public class LegionRoleHandler {
 				player.getCooldowns().addCooldown(ModItems.SPIKE_BAYONET, SAFE_TIME_TICKS);
 			}
 			if (hasStaff(player)) {
+				/* 魔法杖左键不读物品表，只认 MANA_COOLDOWN 效果，所以安全时间要另挂一份 SAFE_TIME
+				   物品表那条保留，用来画原版遮罩 */
 				player.getCooldowns().addCooldown(ModItems.MAGICAL_STAFF, SAFE_TIME_TICKS);
+				player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+						org.agmas.noellesroles.init.ModEffects.SAFE_TIME, SAFE_TIME_TICKS, 0, false, false, false));
 			}
 		}
 	}
