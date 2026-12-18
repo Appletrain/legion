@@ -2,7 +2,7 @@ package org.agmas.legion.client;
 
 import io.wifi.starrailexpress.api.SRERole;
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
-import io.wifi.starrailexpress.client.SREClient;
+import io.wifi.starrailexpress.api.role.RoleClient;
 import io.wifi.starrailexpress.event.client.CommonInstinctEvents;
 import io.wifi.starrailexpress.util.TrueFalseAndCustomResult;
 import net.fabricmc.fabric.api.event.Event;
@@ -41,8 +41,8 @@ public class LegionInstinctHandler {
         if (!isInstinctEnabled) return TrueFalseAndCustomResult.pass();
         if (!(target instanceof Player targetPlayer)) return TrueFalseAndCustomResult.pass();
         if (!TraumaClient.has(targetPlayer)) return TrueFalseAndCustomResult.pass();
-        if (SREClient.gameComponent == null) return TrueFalseAndCustomResult.pass();
-        SRERole selfRole = SREClient.gameComponent.getRole(self);
+        if (RoleClient.game() == null) return TrueFalseAndCustomResult.pass();
+        SRERole selfRole = RoleClient.game().getRole(self);
         if (!SREGameWorldComponent.isKillerTeamRoleStatic(selfRole)) return TrueFalseAndCustomResult.pass();
         return TrueFalseAndCustomResult.custom(TRAUMA_COLOR);
     }

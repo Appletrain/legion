@@ -3,7 +3,7 @@ package org.agmas.legion.game.roles.vigilante;
 import io.wifi.starrailexpress.api.NormalRole;
 import io.wifi.starrailexpress.api.SRERole;
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
-import io.wifi.starrailexpress.game.GameUtils;
+import io.wifi.starrailexpress.contract.match.PlayerParticipation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -114,7 +114,7 @@ public class FakeGirlRole extends NormalRole {
 		for (ServerPlayer sp : level.players()) {
 			if (sp == from) continue;
 			if (sp.isSpectator() || !sp.isAlive()) continue;
-			if (!GameUtils.isPlayerAliveAndSurvival(sp)) continue;
+			if (!PlayerParticipation.isActive(sp)) continue;
 			if (!world.isInnocent(sp)) continue;
 			// 警长阵营的 isInnocent 同样为真，必须单独排掉，否则会传染给其他警长角色
 			if (world.isVigilanteTeam(sp)) continue;

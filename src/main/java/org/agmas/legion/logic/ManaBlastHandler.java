@@ -1,5 +1,6 @@
 package org.agmas.legion.logic;
 
+import io.wifi.starrailexpress.contract.match.PlayerParticipation;
 import io.wifi.starrailexpress.api.SRERole;
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
 import io.wifi.starrailexpress.game.GameUtils;
@@ -72,7 +73,7 @@ public class ManaBlastHandler {
 					&& target instanceof LivingEntity living && living.isAlive()) {
 				end = target.getEyePosition();
 				if (target instanceof ServerPlayer victim
-						&& GameUtils.isPlayerAliveAndSurvival(victim)) {
+						&& PlayerParticipation.isActive(victim)) {
 					GameUtils.killPlayer(victim, true, player, Legion.id("general_attack"));
 				}
 			}

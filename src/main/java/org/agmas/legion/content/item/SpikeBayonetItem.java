@@ -4,7 +4,7 @@ import io.wifi.starrailexpress.api.ChargeableItem;
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
 import io.wifi.starrailexpress.compat.CrosshairaddonsCompat;
 import io.wifi.starrailexpress.content.item.api.SREItemProperties.TrainWeapon;
-import io.wifi.starrailexpress.game.GameUtils;
+import io.wifi.starrailexpress.contract.match.PlayerParticipation;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -108,7 +108,7 @@ public class SpikeBayonetItem extends Item implements TrainWeapon, ChargeableIte
 	/** 原版刀同款：视线上 4 格内的参战玩家 */
 	public static HitResult getBayonetTarget(Player user) {
 		return ProjectileUtil.getHitResultOnViewVector(user,
-				entity -> entity instanceof Player p && GameUtils.isPlayerAliveAndSurvival(p), CLIENT_REACH);
+				entity -> entity instanceof Player p && PlayerParticipation.isActive(p), CLIENT_REACH);
 	}
 
 	@Override

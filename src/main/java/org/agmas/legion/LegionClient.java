@@ -3,7 +3,7 @@ package org.agmas.legion;
 import com.habitrain.core.api.client.input.ClientInputLockApi;
 import io.wifi.starrailexpress.contract.client.PsychoAmbience;
 import io.wifi.starrailexpress.cca.SREPlayerPsychoComponent;
-import io.wifi.starrailexpress.client.SREClient;
+import io.wifi.starrailexpress.api.role.RoleClient;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -46,10 +46,10 @@ public class LegionClient implements ClientModInitializer {
 
 	private static boolean hasLegionPsycho() {
 		Minecraft client = Minecraft.getInstance();
-		if (client.level == null || SREClient.gameComponent == null) return false;
+		if (client.level == null || RoleClient.game() == null) return false;
 		for (AbstractClientPlayer p : client.level.players()) {
 			if (SREPlayerPsychoComponent.KEY.get(p).getPsychoTicks() <= 0) continue;
-			var role = SREClient.gameComponent.getRole(p);
+			var role = RoleClient.game().getRole(p);
 			if (role != null && LegionRole.LEGION_ID.equals(role.identifier())) return true;
 		}
 		return false;
