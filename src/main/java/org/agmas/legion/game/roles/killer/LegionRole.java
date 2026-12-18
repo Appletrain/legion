@@ -3,7 +3,6 @@ package org.agmas.legion.game.roles.killer;
 import io.wifi.starrailexpress.api.NormalRole;
 import io.wifi.starrailexpress.api.RoleSkill;
 import io.wifi.starrailexpress.api.SRERole;
-import io.wifi.starrailexpress.api.TMMRoles;
 import io.wifi.starrailexpress.game.ShopContent;
 import io.wifi.starrailexpress.index.TMMItems;
 import io.wifi.starrailexpress.util.ShopEntry;
@@ -54,7 +53,7 @@ public class LegionRole extends NormalRole {
 	}
 
 	static {
-		LEGION = TMMRoles.registerRole(new LegionRole(
+		LEGION = new LegionRole(
 				LEGION_ID,
 				LEGION_COLOR,
 				false,			// isInnocent - 杀手侧
@@ -62,7 +61,7 @@ public class LegionRole extends NormalRole {
 				SRERole.MoodType.FAKE,	// 假心情：看不了心情
 				Integer.MAX_VALUE, // 无限体力：SRE 判定 MAX_VALUE 时直接跳过消耗
 				true			// canSeeTime - 杀手都能看时间
-		))
+		)
 				.setOccupiedRoleCount(1)
 				.setCanBeRandomedByOtherRoles(true)
 				.setCanSetSpawnInfoInConfig(false)	// 概率以代码为准，不受配置文件覆盖

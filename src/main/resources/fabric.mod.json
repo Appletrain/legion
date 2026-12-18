@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "legion",
-  "version": "1.0.0",
+  "version": "${version}",
   "name": "Legion",
   "description": "脑叶公司魔法少女角色独立包",
   "authors": [
@@ -9,10 +9,8 @@
   ],
   "license": "GPL-3.0",
   "environment": "*",
-  "mixins": [
-    "legion.mixins.json"
-  ],
   "entrypoints": {
+    "habitrain:role_extensions": ["org.agmas.legion.RoleProvider"],
     "main": [
       "org.agmas.legion.Legion"
     ],
@@ -24,11 +22,12 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.18.0",
+    "habitrain_core": ">=2.2.0",
+    "fabricloader": ">=${loader_version}",
     "minecraft": "~1.21.1",
     "java": ">=21",
     "fabric-api": "*",
-    "starrailexpress": ">=4.3.0",
+    "starrailexpress": ">=${sre_version}",
     "cardinal-components-base": ">=6.0.0",
     "cardinal-components-entity": ">=6.0.0"
   },

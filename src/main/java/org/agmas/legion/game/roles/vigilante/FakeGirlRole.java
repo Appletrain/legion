@@ -2,7 +2,6 @@ package org.agmas.legion.game.roles.vigilante;
 
 import io.wifi.starrailexpress.api.NormalRole;
 import io.wifi.starrailexpress.api.SRERole;
-import io.wifi.starrailexpress.api.TMMRoles;
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
 import io.wifi.starrailexpress.game.GameUtils;
 import net.minecraft.network.chat.Component;
@@ -55,7 +54,7 @@ public class FakeGirlRole extends NormalRole {
 	}
 
 	static {
-		FAKE_GIRL = TMMRoles.registerRole(new FakeGirlRole(
+		FAKE_GIRL = new FakeGirlRole(
 				FAKE_GIRL_ID,
 				FAKE_GIRL_COLOR,
 				true,			// isInnocent - 好人侧
@@ -63,7 +62,7 @@ public class FakeGirlRole extends NormalRole {
 				SRERole.MoodType.REAL,
 				100,
 				false			// canSeeTime
-		))
+		)
 				.setVigilanteTeam(true)		// 警长阵营
 				.setOccupiedRoleCount(1)
 				.setCanBeRandomedByOtherRoles(false)

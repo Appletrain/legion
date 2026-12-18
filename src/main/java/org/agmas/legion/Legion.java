@@ -34,6 +34,7 @@ public class Legion implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		LegionRules.register();
 		LOGGER.info("Loading Legion...");
 		PayloadTypeRegistry.playC2S().register(MagicalStaffStabPayload.TYPE, MagicalStaffStabPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(MagicalStaffBeamPayload.TYPE, MagicalStaffBeamPayload.CODEC);
