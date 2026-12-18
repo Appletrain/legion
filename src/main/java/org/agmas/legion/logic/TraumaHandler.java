@@ -1,5 +1,7 @@
 package org.agmas.legion.logic;
 
+import io.wifi.starrailexpress.contract.economy.EconomyEvents.LedgerCategory;
+
 import io.wifi.starrailexpress.util.PlayerStaminaGetter;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -167,7 +169,7 @@ public class TraumaHandler {
             victim.addEffect(new MobEffectInstance(ModEffects.TRAUMA, MobEffectInstance.INFINITE_DURATION, 0, false, true, true));
             // 每名玩家各自的首次，只给施创者一次
             SREPlayerShopComponent shop = SREPlayerShopComponent.KEY.get(serverAttacker);
-            if (shop != null) shop.addToBalance(FIRST_TRAUMA_REWARD);
+            if (shop != null) shop.award(FIRST_TRAUMA_REWARD, LedgerCategory.MODIFIER_EFFECT);
         }
         // 黑屏每次刷新：addEffect 对同级会覆盖并重置时长
         victim.addEffect(new MobEffectInstance(ModEffects.TOTAL_DARKNESS, DARKNESS_TICKS, 0, false, false, false));
