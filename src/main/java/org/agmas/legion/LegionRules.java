@@ -16,13 +16,16 @@ final class LegionRules {
     private static final ResourceLocation FAIL_EXAM = ResourceLocation.parse("noellesroles:fail_exam");
     private static final float EXAM_COST_MANA = 150f;
 
-    static void register() {
+    static void registerEffects() {
         PlayerRuleEvents.MODIFY_STAMINA.register((entity, kind, value) -> {
             if (entity == null || !entity.hasEffect(ModEffects.TRAUMA)) return value;
             return value * (kind == PlayerRuleEvents.Stamina.CAPACITY ? 0.75f : 0.5f);
         });
         AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) ->
                 player.hasEffect(ModEffects.DOWNED) ? InteractionResult.FAIL : InteractionResult.PASS);
+    }
+
+    static void registerManaProtection() {
         PlayerEliminationEvents.BEFORE_STANDARD_REQUEST.register(attempt -> {
             if (!FAIL_EXAM.equals(attempt.reason()) || !(attempt.victim() instanceof ServerPlayer player)) return attempt;
             var world = SREGameWorldComponent.getInstance(player);

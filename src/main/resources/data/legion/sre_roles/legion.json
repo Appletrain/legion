@@ -1,0 +1,45 @@
+{
+  "faction": "starrailexpress:killer",
+  "spawn": {
+    "max_count": 1
+  },
+  "skills": [
+    {
+      "slot": "primary_g",
+      "handler": "legion:rampage",
+      "cooldown_ticks": 1200,
+      "initial_charges": -1,
+      "show_on_hud": true
+    }
+  ],
+  "components": {
+    "starrailexpress:shop_catalog": {
+      "entries": [
+        {
+          "item": "legion:spike_bayonet",
+          "cost": 130
+        },
+        {
+          "item": "noellesroles:short_shotgun",
+          "cost": 250
+        },
+        {
+          "item": "trainmurdermystery:psycho_mode",
+          "cost": 540
+        },
+        {
+          "item": "trainmurdermystery:lockpick",
+          "cost": 80
+        },
+        {
+          "item": "trainmurdermystery:crowbar",
+          "cost": 35
+        },
+        {
+          "item": "trainmurdermystery:blackout",
+          "cost": 150
+        }
+      ]
+    }
+  }
+}

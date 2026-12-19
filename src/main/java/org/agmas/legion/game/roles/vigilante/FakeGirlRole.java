@@ -73,9 +73,6 @@ public class FakeGirlRole extends NormalRole {
 				.setCanSeeCoin(false);	// 看不见金币
 	}
 
-	public static void init() {
-	}
-
 	/**
 	 * 捡枪的条件：背包里没有魔法杖才允许。
 	 *

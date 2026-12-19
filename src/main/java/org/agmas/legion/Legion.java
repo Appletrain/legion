@@ -6,13 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 import org.agmas.legion.init.ModEffects;
 import org.agmas.legion.init.ModItems;
 import org.agmas.legion.init.ModSounds;
-import org.agmas.legion.cca.LegionComponents;
-import io.wifi.starrailexpress.api.TMMRoles;
-import org.agmas.legion.init.ModRoles;
 import org.agmas.legion.logic.FakeGirlHandler;
 import org.agmas.legion.logic.SpikeBayonetHandler;
-import org.agmas.legion.logic.LegionRoleHandler;
-import org.agmas.legion.logic.RampageHandler;
 import org.agmas.legion.logic.TraumaHandler;
 import org.agmas.legion.logic.DownedHandler;
 import org.agmas.legion.logic.ManaBlastHandler;
@@ -34,7 +29,7 @@ public class Legion implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		LegionRules.register();
+		LegionRules.registerEffects();
 		LOGGER.info("Loading Legion...");
 		PayloadTypeRegistry.playC2S().register(MagicalStaffStabPayload.TYPE, MagicalStaffStabPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(MagicalStaffBeamPayload.TYPE, MagicalStaffBeamPayload.CODEC);
@@ -48,16 +43,10 @@ public class Legion implements ModInitializer {
 		ModSounds.init();
 		ModEffects.init();
 		ModItems.init();
-		ModRoles.init();
-		// 登记进 SRE 的组件名单，开局/结束由 RoleMethodDispatcher 统一 init/clear（原先没登记，导致对局结束魔力值不重置）
-		TMMRoles.addRoleComponents(LegionComponents.FAKE_GIRL_KEY);
-		TMMRoles.addRoleComponents(LegionComponents.MANA_KEY);
-		FakeGirlHandler.init();
+		FakeGirlHandler.registerReceivers();
 		SpikeBayonetHandler.init();
 		TraumaHandler.init();
 		ManaBlastHandler.init();
-		LegionRoleHandler.init();
-		RampageHandler.init();
 		DownedHandler.init();
 		LOGGER.info("Legion loaded successfully!");
 	}

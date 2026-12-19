@@ -11,7 +11,7 @@ import org.agmas.legion.game.roles.killer.LegionRole;
 import org.agmas.legion.init.ModEffects;
 import org.agmas.legion.init.ModSounds;
 import org.agmas.legion.client.ManaBlast;
-import net.fabricmc.api.ClientModInitializer;
+import io.wifi.starrailexpress.api.registry.RoleClientBootstrap;
 import org.agmas.legion.client.FakeGirlHud;
 import org.agmas.legion.client.LegionHud;
 import org.agmas.legion.client.StaffBeamClient;
@@ -21,7 +21,7 @@ import org.agmas.legion.client.TraumaClient;
 import org.agmas.legion.client.StaminaClient;
 import org.agmas.legion.client.ManaBeamClient;
 
-public class LegionClient implements ClientModInitializer {
+public class LegionClient implements RoleClientBootstrap.Initializer {
 	@Override
 	public void onInitializeClient() {
 		ClientInputLockApi.START_ATTACK.register(ManaBlast::fire);

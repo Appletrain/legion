@@ -10,14 +10,14 @@
   "license": "GPL-3.0",
   "environment": "*",
   "entrypoints": {
-    "habitrain:role_extensions": ["org.agmas.legion.RoleProvider"],
+    "sre:role_bootstrap": ["org.agmas.legion.RoleProvider"],
     "main": [
       "org.agmas.legion.Legion"
     ],
     "cardinal-components": [
       "org.agmas.legion.cca.LegionComponents"
     ],
-    "client": [
+    "sre:role_client_bootstrap": [
       "org.agmas.legion.LegionClient"
     ]
   },

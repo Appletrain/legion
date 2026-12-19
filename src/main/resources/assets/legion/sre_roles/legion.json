@@ -1,0 +1,10 @@
+{
+  "theme": {
+    "primary_color": "#A82C2C"
+  },
+  "localization": {
+    "name_key": "role.legion.legion.name",
+    "intro_key": "role.legion.legion.intro",
+    "announcement_key": "announcement.sre.role.legion.legion"
+  }
+}

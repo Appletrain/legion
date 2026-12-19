@@ -70,7 +70,7 @@ public class LegionRole extends NormalRole {
 				.setCanSeeCoin(true);
 	}
 
-	public static void init() {
+	public static void registerSkill() {
 		RoleSkill.register(LEGION,
 				RoleSkill.skill(Legion.id("rampage"), "skill.legion.rampage", context -> {
 					ServerPlayer player = context.player();

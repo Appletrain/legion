@@ -1,0 +1,10 @@
+{
+  "theme": {
+    "primary_color": "#FF82C8"
+  },
+  "localization": {
+    "name_key": "role.legion.fake_girl.name",
+    "intro_key": "role.legion.fake_girl.intro",
+    "announcement_key": "announcement.sre.role.legion.fake_girl"
+  }
+}

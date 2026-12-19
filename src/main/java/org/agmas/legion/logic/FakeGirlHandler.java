@@ -60,17 +60,20 @@ public class FakeGirlHandler {
 	private static final ResourceLocation SKILL_ID = Legion.id("fake_dash");
 	private static final String TEXT_KEY = "skill.legion.fake_dash";
 
-	public static void init() {
+	public static void registerAbilities() {
 		RoleSkill.Definition def = RoleSkill.skill(SKILL_ID, TEXT_KEY, FakeGirlHandler::activeUse)
 				.cooldownTicks(COOLDOWN_TICKS)
 				.noAnnouncement()
 				.build();
 		RoleSkill.register(FakeGirlRole.FAKE_GIRL, def);
 
-		ServerPlayNetworking.registerGlobalReceiver(MagicalStaffStabPayload.TYPE,
-				(payload, context) -> context.player().server.execute(() -> handleStaffStab(context.player(), payload.targetId())));
 		ModdedRoleAssigned.EVENT.register(FakeGirlHandler::onRoleAssigned);
 		OnPlayerDeath.EVENT.register(FakeGirlHandler::onPlayerDeath);
+	}
+
+	public static void registerReceivers() {
+		ServerPlayNetworking.registerGlobalReceiver(MagicalStaffStabPayload.TYPE,
+				(payload, context) -> context.player().server.execute(() -> handleStaffStab(context.player(), payload.targetId())));
 		ServerPlayNetworking.registerGlobalReceiver(FakeGirlDashPayload.TYPE,
 				(payload, context) -> context.player().server.execute(() -> {
 					long now = context.player().server.getTickCount();
@@ -79,7 +82,7 @@ public class FakeGirlHandler {
 					// 顺手清掉过期的方向快照，表大小只跟活跃上报者挂钩
 					DASH_DIRS.entrySet().removeIf(e -> now - e.getValue().tick() > DIR_TTL_TICKS);
 				}));
-		LOGGER.info("FakeGirl abilities registered");
+		LOGGER.info("FakeGirl networking registered");
 	}
 
 	/** 开局分配到魔法少女时发魔法杖 */

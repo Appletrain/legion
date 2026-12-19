@@ -25,5 +25,11 @@
   "effect.legion.rampage": "Rampage",
   "effect.legion.trauma_cooldown": "Trauma Cooldown",
   "effect.legion.mana_cooldown": "Blast Cooldown",
-  "effect.legion.total_darkness": "Total Darkness"
+  "effect.legion.total_darkness": "Total Darkness",
+  "announcement.sre.role.legion.fake_girl": "Fake \"Magical Girl\"",
+  "announcement.sre.role.legion.legion": "Legion",
+  "role.legion.fake_girl.intro": "When you die or your role is switched, a random civilian becomes the Magical Girl\\nUse the skill to dash forward 3 blocks, 90s cooldown\\nYou glow while shielded; a nearby player's death reduces your skill cooldown by 10s",
+  "role.legion.fake_girl.name": "Fake \"Magical Girl\"",
+  "role.legion.legion.intro": "Starts with a Spike Bayonet, with no draw or stab sound\nShop matches a normal killer, but revolver and grenade are not available",
+  "role.legion.legion.name": "Legion"
 }
