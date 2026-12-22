@@ -39,6 +39,8 @@ public final class ManaBeamClient {
     }
 
     public static void init() {
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register(
+                (handler, client) -> BEAMS.clear());
         ClientPlayNetworking.registerGlobalReceiver(ManaBeamPayload.TYPE, (payload, ctx) -> {
             Minecraft client = ctx.client();
             if (client.level == null) return;

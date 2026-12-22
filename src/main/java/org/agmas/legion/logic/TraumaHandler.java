@@ -44,7 +44,7 @@ import java.util.UUID;
  * 「1.5 秒冷却」用一张服务端表节流，同时给施暴者挂一个不可见标记效果供 HUD 读。
  *
  * 同步：创伤是效果，MC 靠目标玩家自己的连接推给观察者——假玩家（embedded）
- * 没有真实连接，效果挂得上但客户端读不到。所以每 20 tick 把完整名单推一遍，
+ * 没有真实连接，效果挂得上但客户端读不到。所以每 20 tick 检查变化，有变化才推送完整名单，
  * 客户端只信这张表。客户端是整体替换，任何一次推送都必须是完整名单，
  * 只推增量会把之前的目标冲掉。
  */
@@ -77,10 +77,14 @@ public class TraumaHandler {
     /** 累计几次创伤触发倒地 */
     private static final int TRAUMA_HITS_TO_DOWN = 3;
     private static int syncTicker = 0;
+    private static List<UUID> lastBroadcast;
 
     public static void init() {
         AttackEntityCallback.EVENT.register(TraumaHandler::onAttack);
         ServerTickEvents.END_SERVER_TICK.register(TraumaHandler::syncTraumaList);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register(
+                (handler, sender, server) -> pushTraumaList(server, handler.player));
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> clearAll());
         // 三张表都是静态的，跨局必须清，否则上一局的次数会带到下一局
         OnGameStarted.EVENT.register(level -> clearAll());
         OnGameEnd.EVENT.register((level, game) -> clearAll());
@@ -88,6 +92,7 @@ public class TraumaHandler {
 
     /** 清空所有按玩家记录的临时状态 */
     public static void clearAll() {
+        lastBroadcast = null;
         LAST_APPLY.clear();
         TRAUMA_HITS.clear();
         LAST_TRAUMA.clear();
@@ -102,8 +107,11 @@ public class TraumaHandler {
                 victims.add(p.getUUID());
             }
         }
+        if (only == null && victims.equals(lastBroadcast)) return;
         TraumaSyncPayload payload = new TraumaSyncPayload(victims);
         if (only != null) {
+            // A targeted update may be reverted before the next poll. Force reconciliation.
+            if (!victims.equals(lastBroadcast)) lastBroadcast = null;
             try {
                 ServerPlayNetworking.send(only, payload);
             } catch (Exception ignored) {
@@ -111,10 +119,12 @@ public class TraumaHandler {
             }
             return;
         }
+        lastBroadcast = List.copyOf(victims);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             try {
                 ServerPlayNetworking.send(p, payload);
             } catch (Exception ignored) {
+                lastBroadcast = null;
             }
         }
     }

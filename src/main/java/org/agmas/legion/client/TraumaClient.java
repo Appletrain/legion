@@ -10,7 +10,7 @@ import java.util.UUID;
 
 /**
  * 创伤名单的客户端副本
- * 服务端每 20 tick 整体推一次，这里只做整体替换不做增量，
+ * 服务端每 20 tick 检查变化并推送完整名单，这里只做整体替换不做增量，
  * 避免丢包之后长期不一致
  */
 public final class TraumaClient {
@@ -21,6 +21,8 @@ public final class TraumaClient {
 	}
 
 	public static void init() {
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register(
+				(handler, client) -> victims = Set.of());
 		ClientPlayNetworking.registerGlobalReceiver(TraumaSyncPayload.TYPE, (payload, ctx) ->
 				victims = new HashSet<>(payload.victims()));
 	}

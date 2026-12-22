@@ -66,6 +66,8 @@ public class RampageHandler {
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(RampageHandler::tick);
+        io.wifi.starrailexpress.event.OnGameEnd.EVENT.register((level, game) -> ACTIVE.clear());
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> ACTIVE.clear());
     }
 
     private static void tick(MinecraftServer server) {

@@ -47,6 +47,8 @@ public class SpikeBayonetHandler {
 	private static final java.util.Map<java.util.UUID, Long> LAST_DASH = new java.util.concurrent.ConcurrentHashMap<>();
 
 	public static void init() {
+		io.wifi.starrailexpress.event.OnGameEnd.EVENT.register((level, game) -> LAST_DASH.clear());
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> LAST_DASH.clear());
 		// 左键对齐原版刀：SRE 客户端的攻击入口第一道门里，原版刀是靠 is(TMMItems.KNIFE)
 		// 硬编码放行的，其余物品只能通过 LeftClickHurtable 接口或两个事件进来。这把刀若是
 		// 实现 LeftClickHurtable，左键会被 SRE 接管成它自己那套（upd 到 onServerAttack），
