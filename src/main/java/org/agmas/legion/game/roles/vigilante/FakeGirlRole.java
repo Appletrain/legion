@@ -121,9 +121,18 @@ public class FakeGirlRole extends NormalRole {
 		}
 		if (pool.isEmpty()) return;
 
-		ServerPlayer target = pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
+		java.util.Collections.shuffle(pool, ThreadLocalRandom.current());
+		ServerPlayer target = null;
+		for (ServerPlayer candidate : pool) {
+			org.agmas.noellesroles.utils.RoleUtils.changeRole(candidate, FAKE_GIRL, true, false, false, false);
+			if (world.isRole(candidate, FAKE_GIRL)) {
+				target = candidate;
+				break;
+			}
+		}
+		if (target == null) return;
 
-		// 传承卸械：枪落地，弹药清掉
+		// 传承卸械（确认转职成功后再卸枪，避免误缴受保护候选人的武器）：枪落地，弹药清掉
 		int guns = MCItemsUtils.clearItem(target, TMMItemTags.GUNS);
 		for (int i = 0; i < guns; i++) {
 			target.drop(new ItemStack(TMMItems.REVOLVER), false);
@@ -131,7 +140,7 @@ public class FakeGirlRole extends NormalRole {
 		MCItemsUtils.clearItem(target, TMMItems.MAGNUM_BULLET);
 		MCItemsUtils.clearItem(target, org.agmas.noellesroles.init.ModItems.BULLET);
 		MCItemsUtils.clearItem(target, org.agmas.noellesroles.init.ModItems.BLANK_CARTRIDGE);
-		world.addRole(target, FAKE_GIRL);
+
 		FakeGirlComponent comp = LegionComponents.getFakeGirl(target);
 		if (comp != null) comp.markGirl();
 		// 魔力传承：新持有者拿到上一名的一半，外加自己当前金币折算的魔力
@@ -149,7 +158,7 @@ public class FakeGirlRole extends NormalRole {
 			}
 			toMana.setMana(inherited + coins * FakeGirlManaComponent.MANA_PER_COIN);
 		}
-		// 冷却不随角色自动转移，从原持有者手上抄一份过来
+		// 冷却必须在 changeRole 之后转移，避免被 RoleAssignmentService#assign 覆写归零
 		FakeGirlHandler.transferDashCooldown(from, target);
 		FakeGirlHandler.transferStaffCooldown(from, target);
 		FakeGirlHandler.transferManaCooldown(from, target);
