@@ -45,7 +45,10 @@ public class FakeGirlRole extends NormalRole {
 	private static final Set<String> TRANSFORM_BLACKLIST = Set.of(
 			"ghost",	// 小透明
 			"werewolf",	// 范海辛（habi_role_port）
-			"huziwara_no_mokou"	// 藤原妹红（th_lost_forest）
+			"huziwara_no_mokou",	// 藤原妹红（th_lost_forest）
+			"magician",	// 魔术师（noellesroles）
+			"killer_duelist",	// 对决者（western_cowboy）
+			"neutral_duelist"	// 对决者（western_cowboy）
 	);
 
 	public FakeGirlRole(ResourceLocation identifier, int color, boolean isInnocent, boolean canUseKiller,
@@ -68,7 +71,7 @@ public class FakeGirlRole extends NormalRole {
 				.setCanBeRandomedByOtherRoles(false)
 				.setCanSetSpawnInfoInConfig(false)	// 概率以代码为准，不受配置文件覆盖
 				.setDefaultMax(1)
-				.setDefaultEnableChance(1000)	// 10%
+				.setDefaultEnableChance(500)	// 5%
 				.setCanPickUpRevolver(false)	// 不能捡枪
 				.setCanSeeCoin(false);	// 看不见金币
 	}
